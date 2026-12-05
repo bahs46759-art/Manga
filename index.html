@@ -90,6 +90,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #busy i{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#busy i{animation:none}}
+
+.note{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 14px}
+.src{display:block;border:1px solid rgba(127,127,140,.38);border-radius:14px;padding:14px 16px;margin-bottom:12px;text-decoration:none;color:var(--fg)}
+.src b{display:block;font-size:17px}
+.src span{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:4px}
+.src span.tag{display:inline-block;margin-top:8px;color:var(--accent);font-weight:700;font-size:12px}
+a.src:active{background:rgba(127,127,140,.12)}
 </style>
 </head>
 <body>
@@ -103,6 +110,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div id="err" role="alert"></div>
   <h2 data-t="lib"></h2>
   <div id="lib"></div>
+  <h2 data-t="disc"></h2>
+  <p class="note" data-t="discn"></p>
+  <div id="disc"></div>
 </main>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sharp" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.5 0 -0.5 3 -0.5 0 -0.5 0" preserveAlpha="true"/></filter></svg>
@@ -133,9 +143,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 (function(){
   var $=function(id){return document.getElementById(id)};
   var L={
-    fr:{n:'Français',lib:'Ma bibliothèque',empty:'Ta bibliothèque est vide. Les mangas que tu ouvres sont gardés ici, sur cet appareil.',del:'Supprimer',busy:'Ouverture en cours…',nof:'Le fichier n’a pas pu être gardé sur l’appareil. Le manga est dans la liste : touche-le puis choisis à nouveau le fichier pour reprendre.',again:'rouvrir le fichier',delq:'Confirmer ?',prog:'Page {n} / {t}',noroom:'Pas assez d’espace pour garder ce manga dans la bibliothèque.',h:'Lecteur manga',intro:'Ouvre un fichier CBZ ou plusieurs images de pages. Tes fichiers restent sur ton appareil et ne sont jamais envoyés.',open:'Ouvrir un manga',back:'Retour',jp:'Sens japonais',wst:'Sens occidental',fw:'Largeur',fp:'Page entière',fs:'Plein écran',hq:'Netteté',wt:'Webtoon',tr:'Traduire',close:'Fermer',trl:'Traduction en cours…',tre:'Traduction indisponible pour le moment. Réessaie dans un instant.',trt:'Traduction de la page',noimg:'Aucune image trouvée. Choisis un CBZ ou des images JPG, PNG ou WebP.',fmt:'Les fichiers CBR, RAR et 7z ne sont pas pris en charge. Convertis-les en CBZ ou ZIP.',zip:'Le module de lecture CBZ n’a pas pu se charger. Vérifie ta connexion.',err:'Impossible d’ouvrir ce fichier.',res:'Dernière lecture : page {n}. Rouvre le même fichier pour reprendre.',page:'Page',tl:'français'},
-    en:{n:'English',lib:'My library',empty:'Your library is empty. Mangas you open are kept here, on this device.',del:'Delete',busy:'Opening…',nof:'The file could not be kept on this device. The manga is listed: tap it and pick the file again to resume.',again:'reopen the file',delq:'Confirm?',prog:'Page {n} / {t}',noroom:'Not enough space to keep this manga in your library.',h:'Manga reader',intro:'Open a CBZ file or several page images. Your files stay on your device and are never uploaded.',open:'Open a manga',back:'Back',jp:'Japanese order',wst:'Western order',fw:'Fit width',fp:'Full page',fs:'Fullscreen',hq:'Sharpen',wt:'Webtoon',tr:'Translate',close:'Close',trl:'Translating…',tre:'Translation is unavailable right now. Try again in a moment.',trt:'Page translation',noimg:'No images found. Choose a CBZ or JPG, PNG or WebP images.',fmt:'CBR, RAR and 7z files are not supported. Convert them to CBZ or ZIP.',zip:'The CBZ module could not load. Check your connection.',err:'Could not open this file.',res:'Last read: page {n}. Reopen the same file to continue.',page:'Page',tl:'English'},
-    es:{n:'Español',lib:'Mi biblioteca',empty:'Tu biblioteca está vacía. Los mangas que abres se guardan aquí, en este dispositivo.',del:'Eliminar',busy:'Abriendo…',nof:'No se pudo guardar el archivo en este dispositivo. El manga está en la lista: tócalo y elige el archivo de nuevo para continuar.',again:'reabrir el archivo',delq:'¿Confirmar?',prog:'Página {n} / {t}',noroom:'No hay espacio suficiente para guardar este manga en tu biblioteca.',h:'Lector de manga',intro:'Abre un archivo CBZ o varias imágenes de páginas. Tus archivos se quedan en tu dispositivo y nunca se envían.',open:'Abrir un manga',back:'Volver',jp:'Orden japonés',wst:'Orden occidental',fw:'Ancho',fp:'Página entera',fs:'Pantalla completa',hq:'Nitidez',wt:'Webtoon',tr:'Traducir',close:'Cerrar',trl:'Traduciendo…',tre:'Traducción no disponible por ahora. Inténtalo de nuevo en un momento.',trt:'Traducción de la página',noimg:'No se encontraron imágenes. Elige un CBZ o imágenes JPG, PNG o WebP.',fmt:'Los archivos CBR, RAR y 7z no son compatibles. Conviértelos a CBZ o ZIP.',zip:'No se pudo cargar el módulo CBZ. Revisa tu conexión.',err:'No se pudo abrir este archivo.',res:'Última lectura: página {n}. Vuelve a abrir el mismo archivo para continuar.',page:'Página',tl:'español'}
+    fr:{n:'Français',lib:'Ma bibliothèque',empty:'Ta bibliothèque est vide. Les mangas que tu ouvres sont gardés ici, sur cet appareil.',del:'Supprimer',busy:'Ouverture en cours…',disc:'Découvrir',discn:'Des sources légales pour trouver de quoi lire. Les liens s’ouvrent sur les sites d’origine : vérifie les droits de chaque œuvre, puis ouvre ici le fichier téléchargé.',nof:'Le fichier n’a pas pu être gardé sur l’appareil. Le manga est dans la liste : touche-le puis choisis à nouveau le fichier pour reprendre.',again:'rouvrir le fichier',delq:'Confirmer ?',prog:'Page {n} / {t}',noroom:'Pas assez d’espace pour garder ce manga dans la bibliothèque.',h:'Lecteur manga',intro:'Ouvre un fichier CBZ ou plusieurs images de pages. Tes fichiers restent sur ton appareil et ne sont jamais envoyés.',open:'Ouvrir un manga',back:'Retour',jp:'Sens japonais',wst:'Sens occidental',fw:'Largeur',fp:'Page entière',fs:'Plein écran',hq:'Netteté',wt:'Webtoon',tr:'Traduire',close:'Fermer',trl:'Traduction en cours…',tre:'Traduction indisponible pour le moment. Réessaie dans un instant.',trt:'Traduction de la page',noimg:'Aucune image trouvée. Choisis un CBZ ou des images JPG, PNG ou WebP.',fmt:'Les fichiers CBR, RAR et 7z ne sont pas pris en charge. Convertis-les en CBZ ou ZIP.',zip:'Le module de lecture CBZ n’a pas pu se charger. Vérifie ta connexion.',err:'Impossible d’ouvrir ce fichier.',res:'Dernière lecture : page {n}. Rouvre le même fichier pour reprendre.',page:'Page',tl:'français'},
+    en:{n:'English',lib:'My library',empty:'Your library is empty. Mangas you open are kept here, on this device.',del:'Delete',busy:'Opening…',disc:'Discover',discn:'Legal sources to find something to read. Links open the original sites: check the rights of each work, then open the downloaded file here.',nof:'The file could not be kept on this device. The manga is listed: tap it and pick the file again to resume.',again:'reopen the file',delq:'Confirm?',prog:'Page {n} / {t}',noroom:'Not enough space to keep this manga in your library.',h:'Manga reader',intro:'Open a CBZ file or several page images. Your files stay on your device and are never uploaded.',open:'Open a manga',back:'Back',jp:'Japanese order',wst:'Western order',fw:'Fit width',fp:'Full page',fs:'Fullscreen',hq:'Sharpen',wt:'Webtoon',tr:'Translate',close:'Close',trl:'Translating…',tre:'Translation is unavailable right now. Try again in a moment.',trt:'Page translation',noimg:'No images found. Choose a CBZ or JPG, PNG or WebP images.',fmt:'CBR, RAR and 7z files are not supported. Convert them to CBZ or ZIP.',zip:'The CBZ module could not load. Check your connection.',err:'Could not open this file.',res:'Last read: page {n}. Reopen the same file to continue.',page:'Page',tl:'English'},
+    es:{n:'Español',lib:'Mi biblioteca',empty:'Tu biblioteca está vacía. Los mangas que abres se guardan aquí, en este dispositivo.',del:'Eliminar',busy:'Abriendo…',disc:'Descubrir',discn:'Fuentes legales para encontrar qué leer. Los enlaces abren los sitios originales: comprueba los derechos de cada obra y abre aquí el archivo descargado.',nof:'No se pudo guardar el archivo en este dispositivo. El manga está en la lista: tócalo y elige el archivo de nuevo para continuar.',again:'reabrir el archivo',delq:'¿Confirmar?',prog:'Página {n} / {t}',noroom:'No hay espacio suficiente para guardar este manga en tu biblioteca.',h:'Lector de manga',intro:'Abre un archivo CBZ o varias imágenes de páginas. Tus archivos se quedan en tu dispositivo y nunca se envían.',open:'Abrir un manga',back:'Volver',jp:'Orden japonés',wst:'Orden occidental',fw:'Ancho',fp:'Página entera',fs:'Pantalla completa',hq:'Nitidez',wt:'Webtoon',tr:'Traducir',close:'Cerrar',trl:'Traduciendo…',tre:'Traducción no disponible por ahora. Inténtalo de nuevo en un momento.',trt:'Traducción de la página',noimg:'No se encontraron imágenes. Elige un CBZ o imágenes JPG, PNG o WebP.',fmt:'Los archivos CBR, RAR y 7z no son compatibles. Conviértelos a CBZ o ZIP.',zip:'No se pudo cargar el módulo CBZ. Revisa tu conexión.',err:'No se pudo abrir este archivo.',res:'Última lectura: página {n}. Vuelve a abrir el mismo archivo para continuar.',page:'Página',tl:'español'}
   };
   var pages=[],cur=0,rtl=true,key='',cache={},web=false,io=null;
   var img=$('img'),stage=$('stage'),reader=$('reader'),seek=$('seek'),strip=$('strip');
@@ -157,7 +167,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     $('dir').textContent=rtl?t('jp'):t('wst');
     $('fit').textContent=stage.classList.contains('w')?t('fp'):t('fw');
     $('lang1').value=lang;$('lang2').value=lang;
-    img.alt=t('page');
+    img.alt=t('page');renderDisc();
   }
 
   $('open').onclick=function(){$('file').click()};
@@ -396,6 +406,38 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         renderLib();
       };
       card.append(o,d);box.appendChild(card);
+    });
+  }
+
+  var SRC=[
+    {n:'Digital Comic Museum',u:'https://digitalcomicmuseum.com',
+     g:{fr:'Domaine public',en:'Public domain',es:'Dominio público'},
+     d:{fr:'Environ 15 000 comics américains d’avant 1959, vérifiés libres de droits. Téléchargement en CBZ.',en:'About 15,000 American comics from before 1959, checked as copyright-free. CBZ downloads.',es:'Unos 15 000 cómics estadounidenses anteriores a 1959, verificados sin derechos. Descarga en CBZ.'}},
+    {n:'Comic Book Plus',u:'https://comicbookplus.com',
+     g:{fr:'Domaine public',en:'Public domain',es:'Dominio público'},
+     d:{fr:'Comics, strips et pulps de l’âge d’or, gratuits et légaux, y compris quelques titres non anglophones.',en:'Golden Age comics, strips and pulps, free and legal, including some non-English titles.',es:'Cómics, tiras y pulps de la edad de oro, gratis y legales, con algunos títulos que no están en inglés.'}},
+    {n:'unglue.it',u:'https://unglue.it/free/kw.manga/by',
+     g:{fr:'Creative Commons',en:'Creative Commons',es:'Creative Commons'},
+     d:{fr:'Ebooks sous licence Creative Commons, dont quelques titres manga. L’offre est limitée.',en:'Creative Commons ebooks, including a few manga titles. The selection is small.',es:'Libros electrónicos con licencia Creative Commons, con algunos títulos de manga. La oferta es limitada.'}},
+    {n:'Manga Library Z',u:'https://www.mangaz.com/',
+     g:{fr:'Lecture sur leur site',en:'Read on their site',es:'Lectura en su sitio'},
+     d:{fr:'Mangas japonais épuisés, gratuits avec l’accord des auteurs. À lire sur leur site uniquement.',en:'Out-of-print Japanese manga, free with the authors’ permission. Read on their site only.',es:'Manga japonés agotado, gratis con permiso de los autores. Solo para leer en su sitio.'}},
+    {n:'Internet Archive',u:'https://archive.org',
+     g:{fr:'À vérifier',en:'Check rights',es:'Comprobar derechos'},
+     d:{fr:'Immense bibliothèque, mais le statut légal n’est pas garanti : vérifie les droits de chaque œuvre.',en:'A huge library, but legal status is not guaranteed: check the rights of each work.',es:'Una enorme biblioteca, pero el estado legal no está garantizado: comprueba los derechos de cada obra.'}},
+    {n:'✍️',u:'',
+     g:{fr:'Bientôt',en:'Coming soon',es:'Próximamente'},
+     d:{fr:'Tu es auteur indépendant ? Bientôt, tu pourras proposer ton manga ici, avec ton accord.',en:'Independent author? Soon you will be able to offer your manga here, with your consent.',es:'¿Eres autor independiente? Pronto podrás ofrecer aquí tu manga, con tu consentimiento.'}}
+  ];
+  function renderDisc(){
+    var box=$('disc');box.textContent='';
+    SRC.forEach(function(s){
+      var a=document.createElement(s.u?'a':'div');a.className='src';
+      if(s.u){a.href=s.u;a.target='_blank';a.rel='noopener noreferrer'}
+      var b=document.createElement('b');b.textContent=s.n;
+      var d=document.createElement('span');d.textContent=s.d[lang]||s.d.en;
+      var g=document.createElement('span');g.className='tag';g.textContent=s.g[lang]||s.g.en;
+      a.append(b,d,g);box.appendChild(a);
     });
   }
 
