@@ -248,11 +248,11 @@ a.src:active{background:rgba(127,127,140,.12)}
   }
   function next(){go(cur+1)}function prev(){go(cur-1)}
 
-  var tx=0,ty=0,swiped=false;
-  reader.addEventListener('touchstart',function(e){if(e.target.closest('.bar,#trp')){tx=null;return}var p=e.touches[0];tx=p.clientX;ty=p.clientY;swiped=false},{passive:true});
+  var sx=0,sy=0,swiped=false;
+  reader.addEventListener('touchstart',function(e){if(e.target.closest('.bar,#trp')){sx=null;return}var p=e.touches[0];sx=p.clientX;sy=p.clientY;swiped=false},{passive:true});
   reader.addEventListener('touchend',function(e){
-    if(tx===null)return;
-    var p=e.changedTouches[0],dx=p.clientX-tx,dy=p.clientY-ty;
+    if(sx===null)return;
+    var p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;dx>0?next():prev()}
   },{passive:true});
   stage.addEventListener('click',function(e){
