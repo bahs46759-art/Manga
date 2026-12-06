@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vision XD – le lecteur de manga sur ton téléphone</title>
-<meta name="description" content="Vision XD lit tes mangas, webtoons et PDF. Une bibliothèque sur ton téléphone, sans compte et sans publicité.">
-<meta property="og:title" content="Vision XD – le lecteur de manga sur ton téléphone">
+<title>OGON – le lecteur de manga sur ton téléphone</title>
+<meta name="description" content="OGON lit tes mangas, webtoons et PDF. Une bibliothèque sur ton téléphone, sans compte et sans publicité.">
+<meta property="og:title" content="OGON – le lecteur de manga sur ton téléphone">
 <meta property="og:description" content="Lis tes CBZ, PDF et webtoons, garde ta bibliothèque et reprends où tu t’es arrêté.">
-<meta name="theme-color" content="#101117">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f4f1;--fg:#16161d;--muted:#6b6b76;--accent:#2b3cff;--on:#fff;--line:rgba(127,127,140,.35);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -41,15 +41,28 @@ ol li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
 ol li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:900}
 .note{border-left:4px solid var(--accent);padding:4px 0 4px 16px;color:var(--muted);font-size:15px}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#0a0a0a;--fg:#ece7dc;--muted:#8f897d;--accent:#c9a45c;--on-accent:#0a0a0a;--on:#0a0a0a;color-scheme:dark}
+body{font-family:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300}
+.hero::before,.hero .kanji{display:none}
+.hero{padding-top:96px}
+h1{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:clamp(40px,12.5vw,66px);line-height:1.05;background:linear-gradient(135deg,#f3dfaa,#c9a45c 48%,#8d6b2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1::after{content:"";display:block;width:56px;height:1px;background:var(--accent);margin-top:22px}
+.lead{font-size:18px}
+.btn{border-radius:3px;background:linear-gradient(135deg,#e6c987,#c9a45c 55%,#a8842f);color:#0a0a0a;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:14px;box-shadow:none}
+h2{font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.card{border:1px solid rgba(201,164,92,.28);border-radius:3px}
+.card b{font-weight:500}
+ol li::before{border-radius:2px;background:transparent;border:1px solid var(--accent);color:var(--accent);font-weight:500}
+.note{border-left:2px solid var(--accent)}
 </style>
 </head>
 <body>
 <main>
   <header class="hero">
     <div class="kanji" aria-hidden="true">漫画</div>
-    <h1>Vision XD</h1>
+    <h1>OGON</h1>
     <p class="lead">Ton lecteur de manga, directement sur ton téléphone.</p>
-    <a class="btn" href="./">Ouvrir Vision XD</a>
+    <a class="btn" href="./">Ouvrir OGON</a>
     <p class="sub">Gratuit, sans compte et sans publicité.</p>
   </header>
 
@@ -67,7 +80,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
   <section aria-labelledby="i">
     <h2 id="i">L’installer</h2>
     <ol>
-      <li><span>Ouvre <a href="./">Vision XD</a> dans <b>Chrome</b> sur Android.</span></li>
+      <li><span>Ouvre <a href="./">OGON</a> dans <b>Chrome</b> sur Android.</span></li>
       <li><span>Touche les trois points <b>⋮</b>, puis <b>Installer et créer un raccourci</b>.</span></li>
       <li><span>Touche <b>Installer</b>. L’icône apparaît sur ton écran d’accueil.</span></li>
     </ol>
@@ -75,10 +88,10 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 
   <section aria-labelledby="l">
     <h2 id="l">Tes fichiers, chez toi</h2>
-    <p class="note">Vision XD ne contient aucun manga. Il lit les fichiers que tu ouvres, ils restent sur ton appareil et ne sont jamais envoyés. Utilise des œuvres que tu as le droit de lire, achetées, libres de droits ou fournies par leurs auteurs.</p>
+    <p class="note">OGON ne contient aucun manga. Il lit les fichiers que tu ouvres, ils restent sur ton appareil et ne sont jamais envoyés. Utilise des œuvres que tu as le droit de lire, achetées, libres de droits ou fournies par leurs auteurs.</p>
   </section>
 
-  <footer>Vision XD · version de test</footer>
+  <footer>OGON · version de test</footer>
 </main>
 </body>
 </html>

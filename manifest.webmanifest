@@ -1,13 +1,13 @@
 {
- "name": "Lecteur manga",
- "short_name": "Manga",
+ "name": "OGON",
+ "short_name": "OGON",
  "description": "Lecteur de manga, webtoon et PDF",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#101117",
- "theme_color": "#101117",
+ "background_color": "#0a0a0a",
+ "theme_color": "#0a0a0a",
  "icons": [
   {
    "src": "icon-192.png",
