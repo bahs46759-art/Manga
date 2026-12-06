@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vision XD – le lecteur de manga sur ton téléphone</title>
+<meta name="description" content="Vision XD lit tes mangas, webtoons et PDF. Une bibliothèque sur ton téléphone, sans compte et sans publicité.">
+<meta property="og:title" content="Vision XD – le lecteur de manga sur ton téléphone">
+<meta property="og:description" content="Lis tes CBZ, PDF et webtoons, garde ta bibliothèque et reprends où tu t’es arrêté.">
+<meta name="theme-color" content="#101117">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f4f1;--fg:#16161d;--muted:#6b6b76;--accent:#2b3cff;--on:#fff;--line:rgba(127,127,140,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101117;--fg:#f1f1ee;--muted:#9a9aa6;--accent:#7a86ff;--on:#101117}}
+:root[data-theme="dark"]{--bg:#101117;--fg:#f1f1ee;--muted:#9a9aa6;--accent:#7a86ff;--on:#101117;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:0 24px 56px}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;padding:84px 0 40px}
+.hero::before{content:"";position:absolute;inset:0 -24px auto -24px;height:420px;background:radial-gradient(circle,var(--accent) 1.6px,transparent 2.2px) 0 0/14px 14px;-webkit-mask-image:linear-gradient(160deg,#000 0%,transparent 62%);mask-image:linear-gradient(160deg,#000 0%,transparent 62%);opacity:.5;pointer-events:none}
+.hero>*{position:relative}
+.hero .kanji{position:absolute;top:44px;right:0;writing-mode:vertical-rl;font-weight:900;font-size:92px;line-height:1;opacity:.09;pointer-events:none}
+h1{font-size:clamp(52px,17vw,88px);line-height:.92;letter-spacing:-.035em;margin:0 0 18px;font-weight:900}
+.lead{font-size:19px;color:var(--muted);max-width:30ch;margin:0 0 28px}
+.btn{display:block;text-align:center;background:var(--accent);color:var(--on);text-decoration:none;font-weight:700;font-size:18px;padding:18px;border-radius:14px;box-shadow:0 10px 26px -10px var(--accent)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sub{margin:12px 0 0;font-size:14px;color:var(--muted);text-align:center}
+h2{font-size:24px;margin:52px 0 16px;display:flex;align-items:center;gap:12px;font-weight:900}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card b{display:block;font-size:17px}
+.card span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
+ol li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
+ol li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:900}
+.note{border-left:4px solid var(--accent);padding:4px 0 4px 16px;color:var(--muted);font-size:15px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="kanji" aria-hidden="true">漫画</div>
+    <h1>Vision XD</h1>
+    <p class="lead">Ton lecteur de manga, directement sur ton téléphone.</p>
+    <a class="btn" href="./">Ouvrir Vision XD</a>
+    <p class="sub">Gratuit, sans compte et sans publicité.</p>
+  </header>
+
+  <section aria-labelledby="f">
+    <h2 id="f">Ce qu’il fait</h2>
+    <div class="grid">
+      <div class="card"><b>Lit tes fichiers</b><span>CBZ, ZIP, EPUB, images de pages et PDF (le PDF est encore en test).</span></div>
+      <div class="card"><b>Page par page ou webtoon</b><span>Tourne les pages d’un geste, ou fais défiler en continu pour les webtoons. Sens japonais ou occidental.</span></div>
+      <div class="card"><b>Une bibliothèque qui te suit</b><span>Tes mangas restent sur ton téléphone avec leur couverture. Un bouton te ramène là où tu t’étais arrêté.</span></div>
+      <div class="card"><b>Des pages nettes</b><span>Un réglage de netteté rend les traits plus lisibles, et l’app existe en français, anglais et espagnol.</span></div>
+      <div class="card"><b>Des sources légales</b><span>Une page Découvrir te mène vers des comics libres de droits et d’autres œuvres proposées légalement.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="i">
+    <h2 id="i">L’installer</h2>
+    <ol>
+      <li><span>Ouvre <a href="./">Vision XD</a> dans <b>Chrome</b> sur Android.</span></li>
+      <li><span>Touche les trois points <b>⋮</b>, puis <b>Installer et créer un raccourci</b>.</span></li>
+      <li><span>Touche <b>Installer</b>. L’icône apparaît sur ton écran d’accueil.</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="l">
+    <h2 id="l">Tes fichiers, chez toi</h2>
+    <p class="note">Vision XD ne contient aucun manga. Il lit les fichiers que tu ouvres, ils restent sur ton appareil et ne sont jamais envoyés. Utilise des œuvres que tu as le droit de lire, achetées, libres de droits ou fournies par leurs auteurs.</p>
+  </section>
+
+  <footer>Vision XD · version de test</footer>
+</main>
+</body>
+</html>
