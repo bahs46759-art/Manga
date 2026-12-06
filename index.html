@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vision XD</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#101117">
+<meta name="theme-color" content="#0a0a0a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 :root{--bg:#f4f4f1;--fg:#16161d;--muted:#6b6b76;--accent:#2b3cff;--on-accent:#fff;
@@ -102,6 +102,34 @@ a.src:active{background:rgba(127,127,140,.12)}
 #cont.on{display:block}
 #cont b{display:block;font-size:16px}
 #cont small{display:block;color:var(--muted);font-size:13px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#0a0a0a;--fg:#ece7dc;--muted:#8f897d;--accent:#c9a45c;--on-accent:#0a0a0a;--on:#0a0a0a;color-scheme:dark}
+body{font-family:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;letter-spacing:.01em}
+#home{padding-top:88px}
+#home::before,#home .kanji{display:none}
+#home h1{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:clamp(38px,11.5vw,60px);line-height:1.05;margin:0 0 22px;background:linear-gradient(135deg,#f3dfaa,#c9a45c 48%,#8d6b2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#home h1::after{content:"";display:block;width:56px;height:1px;background:var(--accent);margin-top:22px}
+#home p{color:var(--muted);font-weight:300;font-size:16px}
+.cta{border-radius:3px;background:linear-gradient(135deg,#e6c987,#c9a45c 55%,#a8842f);color:#0a0a0a;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:14px;padding:19px;box-shadow:none}
+#cont{border:1px solid rgba(201,164,92,.55);border-radius:3px}
+#cont b{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--accent)}
+.lg{border:1px solid rgba(201,164,92,.4);border-radius:3px;background:transparent;color:var(--fg);padding:9px 14px;font-size:14px;letter-spacing:.06em}
+.lg option{background:#0a0a0a;color:#ece7dc}
+#home h2{font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin:48px 0 18px}
+#home h2::after{background:rgba(201,164,92,.3)}
+#lib p{border:1px dashed rgba(201,164,92,.4);border-radius:3px;color:var(--muted)}
+.card img,.card .ph{border-radius:2px;box-shadow:none;outline:1px solid rgba(201,164,92,.28);outline-offset:-1px}
+.nm{font-weight:500}
+.bar2{height:2px;border-radius:0;background:rgba(236,231,220,.15)}
+.dl{border-radius:3px;border:1px solid rgba(236,231,220,.2);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.src{border:1px solid rgba(201,164,92,.28);border-radius:3px}
+.src b{font-weight:500}
+.src span.tag{letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:500}
+a.src:active{background:rgba(201,164,92,.1)}
+.bar{border-radius:4px;background:rgba(10,10,10,.92);border:1px solid rgba(201,164,92,.25);box-shadow:none}
+.bar button,.bar select{border-radius:3px;background:transparent;border:1px solid rgba(236,231,220,.22);font-weight:500;font-size:13px;letter-spacing:.06em}
+.bar button[aria-pressed="true"]{background:var(--accent);color:#0a0a0a;border-color:var(--accent)}
+#busy{background:rgba(10,10,10,.88)}
+#busy i{border-color:rgba(201,164,92,.25);border-top-color:var(--accent)}
 </style>
 </head>
 <body>
