@@ -643,10 +643,10 @@ a.src:active{background:rgba(var(--acc-rgb),.1)}
     });
   }
 
-  var PUB='BObis24cyddcxZnaWSOw2W10px5Fu38jN777EMQpKYrgiyJJmvpABJ-1m62sSdkTmjapH-0-5UdcMkqs3VFrZXc',WA='',FREE_LIMIT=5,REVOKED=[],pro=false,proUntil=0,comfort='off',dim=0;
+  var PUB='BObis24cyddcxZnaWSOw2W10px5Fu38jN777EMQpKYrgiyJJmvpABJ-1m62sSdkTmjapH-0-5UdcMkqs3VFrZXc',WA='221706721541',PRICE='',FREE_LIMIT=5,REVOKED=[],pro=false,proUntil=0,comfort='off',dim=0;
   var P={
-    fr:{title:'OGON Or',pitch:'Bibliothèque illimitée, confort de lecture, marque-pages et thèmes.',ph:'Colle ton code ici',act:'Activer',get:'Obtenir un code',on:'OGON Or est actif.',til:'Valable jusqu’au',bad:'Code invalide.',exp:'Ce code a expiré.',nocfg:'L’activation n’est pas encore disponible.',lock:'Réservé à OGON Or.',cf:'Confort de lecture',off:'Normal',night:'Nuit',sepia:'Sépia',dim:'Luminosité',bm:'Marque-pages',bma:'Marquer cette page',bmr:'Retirer le marque-page',bmn:'Aucun marque-page.',th:'Thème',or:'Or',ar:'Argent',sa:'Sakura',limit:'Bibliothèque pleine (5 mangas). Passe à OGON Or pour en garder plus. Ce manga reste lisible.',cl:'Fermer'},
-    en:{title:'OGON Gold',pitch:'Unlimited library, reading comfort, bookmarks and themes.',ph:'Paste your code here',act:'Activate',get:'Get a code',on:'OGON Gold is active.',til:'Valid until',bad:'Invalid code.',exp:'This code has expired.',nocfg:'Activation is not available yet.',lock:'OGON Gold only.',cf:'Reading comfort',off:'Normal',night:'Night',sepia:'Sepia',dim:'Brightness',bm:'Bookmarks',bma:'Bookmark this page',bmr:'Remove bookmark',bmn:'No bookmarks.',th:'Theme',or:'Gold',ar:'Silver',sa:'Sakura',limit:'Library full (5 mangas). Upgrade to OGON Gold to keep more. This manga stays readable.',cl:'Close'}
+    fr:{price:'500 FCFA par mois',wamsg:'Bonjour, je veux OGON Or.',title:'OGON Or',pitch:'Bibliothèque illimitée, confort de lecture, marque-pages et thèmes.',ph:'Colle ton code ici',act:'Activer',get:'Obtenir un code',on:'OGON Or est actif.',til:'Valable jusqu’au',bad:'Code invalide.',exp:'Ce code a expiré.',nocfg:'L’activation n’est pas encore disponible.',lock:'Réservé à OGON Or.',cf:'Confort de lecture',off:'Normal',night:'Nuit',sepia:'Sépia',dim:'Luminosité',bm:'Marque-pages',bma:'Marquer cette page',bmr:'Retirer le marque-page',bmn:'Aucun marque-page.',th:'Thème',or:'Or',ar:'Argent',sa:'Sakura',limit:'Bibliothèque pleine (5 mangas). Passe à OGON Or pour en garder plus. Ce manga reste lisible.',cl:'Fermer'},
+    en:{price:'500 FCFA per month',wamsg:'Hello, I want OGON Gold.',title:'OGON Gold',pitch:'Unlimited library, reading comfort, bookmarks and themes.',ph:'Paste your code here',act:'Activate',get:'Get a code',on:'OGON Gold is active.',til:'Valid until',bad:'Invalid code.',exp:'This code has expired.',nocfg:'Activation is not available yet.',lock:'OGON Gold only.',cf:'Reading comfort',off:'Normal',night:'Night',sepia:'Sepia',dim:'Brightness',bm:'Bookmarks',bma:'Bookmark this page',bmr:'Remove bookmark',bmn:'No bookmarks.',th:'Theme',or:'Gold',ar:'Silver',sa:'Sakura',limit:'Library full (5 mangas). Upgrade to OGON Gold to keep more. This manga stays readable.',cl:'Close'}
   };
   function tp(k){return (P[lang]||P.en)[k]||P.en[k]}
   function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
@@ -691,11 +691,12 @@ a.src:active{background:rgba(var(--acc-rgb),.1)}
     function gate(fn){return function(){if(!pro){msg.textContent=tp('lock');return}fn()}}
     if(!pro){
       b.appendChild(el('p',tp('pitch')));
+      b.appendChild(el('p',tp('price'),'pmsg'));
       var inp=el('input');inp.id='codeIn';inp.placeholder=tp('ph');inp.autocomplete='off';inp.setAttribute('autocapitalize','off');
       var ok=el('button',tp('act'),'pbtn solid');ok.type='button';
       ok.onclick=async function(){msg.textContent='…';var r=await activate(inp.value);if(!pro)msg.textContent=r};
       b.append(inp,ok);
-      if(WA){var a=el('a',tp('get'),'pbtn');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('OGON Or');a.target='_blank';a.rel='noopener noreferrer';b.appendChild(a)}
+      if(WA){var a=el('a',tp('get'),'pbtn');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(tp('wamsg'));a.target='_blank';a.rel='noopener noreferrer';b.appendChild(a)}
     }else{
       b.appendChild(el('p',tp('on')+(proUntil?' '+tp('til')+' '+new Date(proUntil).toLocaleDateString(lang):'')));
     }
