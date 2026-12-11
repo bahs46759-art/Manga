@@ -719,6 +719,7 @@ a.src:active{background:rgba(var(--acc-rgb),.1)}
         b.insertBefore(i2,msg);b.insertBefore(o2,msg);
       };
       b.appendChild(nb);
+      if(WA&&proUntil){var wa2=el('a',tp('get'),'pbtn');wa2.href='https://wa.me/'+WA+'?text='+encodeURIComponent(tp('wamsg'));wa2.target='_blank';wa2.rel='noopener noreferrer';b.appendChild(wa2)}
       if(WA&&proUntil){var a2=el('a',tp('renew'),'pbtn');a2.href='https://wa.me/'+WA+'?text='+encodeURIComponent(tp('wamsg'));a2.target='_blank';a2.rel='noopener noreferrer';b.appendChild(a2)}
     }
     b.appendChild(msg);
